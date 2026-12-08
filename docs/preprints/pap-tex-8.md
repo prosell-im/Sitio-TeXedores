@@ -9,8 +9,8 @@ title: "Introducción a la teoría de Galois"
     <h1>Introducción a la teoría de Galois</h1>
     <p class="preprint-detail-authors">Felipe Zaldivar</p>
     <div class="preprint-detail-version"><span class="preprint-detail-date">Publicado: 2026-10-07</span></div>
-    <div class="chips"><span class="chip">Papirhos</span></div>
-    <div class="tex-disponibilidad" aria-label="Disponibilidad"><span class="tex-disponibilidad__badge tex-disponibilidad__badge--preprint">Preprint</span><span class="tex-disponibilidad__badge">PDF disponible</span><span class="tex-disponibilidad__badge">Edición oficial disponible</span></div>
+    
+    <div class="tex-disponibilidad" aria-label="Disponibilidad"><span class="tex-disponibilidad__badge tex-disponibilidad__badge--preprint">Preprint</span><span class="tex-disponibilidad__badge">PDF disponible</span></div>
     <div class="preprint-detail-actions">
       <a class="md-button md-button--primary" href="../../archivos_preprints/pap-tex-8-v1.pdf" target="_blank" rel="noopener">Ver PDF</a>
       <a href="../" class="md-button preprint-secondary-button">Volver a Preprints</a>
@@ -52,20 +52,7 @@ title: "Introducción a la teoría de Galois"
   </details>
 </div></section>
 <div class="libro-navegacion"><a href="../../preprints/" class="md-button md-button--primary">Volver al catálogo</a></div>
-<section class="relacion-fichas" aria-label="Contenido relacionado">
-<div class="relacion-fichas__marco">
-  <p class="relacion-fichas__etiqueta">Contenido relacionado</p>
-  <div class="relacion-fichas__contenido">
-    <div class="relacion-fichas__descripcion">
-      <h2>Publicación oficial relacionada</h2>
-      <p>Este preprint incluye cambios todavía no incorporados a la edición oficial.
-         Puedes consultar la publicación oficial por separado.</p>
-    </div>
-    <a class="md-button md-button--primary relacion-fichas__enlace"
-       href="../../publicaciones/pap-tex-8/">Consultar publicación oficial →</a>
-  </div>
-</div>
-</section>
+
 </div>
 <script>
 (() => {

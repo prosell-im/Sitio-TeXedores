@@ -53,22 +53,22 @@ def cubierta(item, prefix, clase):
                 f'<img src="{prefix}portadas_preprints/{urlpath(portada)}" '
                 f'alt="Portada de {esc(item["titulo"])}" loading="lazy"></div>')
     return (f'<div class="{clase} preprint-detail-cover-placeholder preprint-cover-placeholder">'
-            f'<span>{esc(item["id_preprint"])}</span><small>Preprint</small></div>')
+            f'<span>{esc(item["id_libro"])}</span><small>Preprint</small></div>')
 
 
 def badges(item, oficiales):
     partes = ['<span class="tex-disponibilidad__badge tex-disponibilidad__badge--preprint">Preprint</span>']
     if item.get("pdf"):
         partes.append('<span class="tex-disponibilidad__badge">PDF disponible</span>')
-    if item["id_preprint"] in oficiales:
+    if item["id_libro"] in oficiales:
         partes.append('<span class="tex-disponibilidad__badge">Edición oficial disponible</span>')
     return '<div class="tex-disponibilidad" aria-label="Disponibilidad">'+''.join(partes)+'</div>'
 
 
 def relacionado(item, oficiales):
-    if item["id_preprint"] not in oficiales:
+    if item["id_libro"] not in oficiales:
         return ""
-    ident = esc(item["id_preprint"])
+    ident = esc(item["id_libro"])
     return f'''<section class="relacion-fichas" aria-label="Contenido relacionado">
 <div class="relacion-fichas__marco">
   <p class="relacion-fichas__etiqueta">Contenido relacionado</p>
@@ -107,20 +107,20 @@ JS_COPIA = r'''<script>
 
 
 def ficha(item, oficiales, site_url):
-    ident = esc(item["id_preprint"])
+    ident = esc(item["id_libro"])
     titulo = esc(item["titulo"])
     autores = item.get("autores", [])
     anio = str(item.get("fecha", ""))[:4] or "s. f."
     fecha = esc(item.get("fecha") or "")
     pdf = str(item.get("pdf") or "")
-    url = f'{site_url}/preprints/{urlpath(item["id_preprint"])}/' if site_url else ''
+    url = f'{site_url}/preprints/{urlpath(item["id_libro"])}/' if site_url else ''
     cita = (f'{", ".join(autores)}. ({anio}). {item["titulo"]}. '
-            f'Preprints, {item["id_preprint"]}. {url}')
-    bib = '@misc{' + item['id_preprint'] + ',\n' + ',\n'.join([
+            f'Preprints, {item["id_libro"]}. {url}')
+    bib = '@misc{' + item['id_libro'] + ',\n' + ',\n'.join([
         '  author = {' + ' and '.join(autores) + '}',
         '  title = {' + item['titulo'] + '}',
         '  year = {' + (anio if anio != 's. f.' else '') + '}',
-        '  note = {Preprint: ' + item['id_preprint'] + '}',
+        '  note = {Preprint: ' + item['id_libro'] + '}',
         '  url = {' + url + '}',
     ]) + '\n}'
     pdf_btn = (f'<a class="md-button md-button--primary" href="../../{urlpath(pdf)}" '
@@ -213,7 +213,7 @@ JS_CATALOGO = r'''<script>
 
 
 def tarjeta(item, oficiales):
-    ident = esc(item['id_preprint'])
+    ident = esc(item['id_libro'])
     titulo = esc(item['titulo'])
     pdf = item.get('pdf') or ''
     fecha = esc(item.get('fecha') or '')
@@ -284,7 +284,7 @@ def main():
     OUT.mkdir(exist_ok=True, parents=True)
     sitio_url = sitio()
     for x in preprints:
-        ident = str(x['id_preprint'])
+        ident = str(x['id_libro'])
         if not re.fullmatch(r'[A-Za-z0-9_-]+', ident):
             raise ValueError(f'ID de preprint no válido: {ident}')
         (OUT / (ident+'.md')).write_text(ficha(x, oficiales, sitio_url), encoding='utf-8')

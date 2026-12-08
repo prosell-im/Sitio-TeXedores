@@ -1,4 +1,4 @@
-id_preprint,titulo,coleccion,serie,num_serie,portada
+id_libro,titulo,coleccion,serie,num_serie,portada
 pap-tex-1,Grupos I,Papirhos,Textos,1,pap-tex-1.png
 pap-tex-2,Análisis Matemático,Papirhos,Textos,2,pap-tex-2.png
 pap-tex-4,Grupos II,Papirhos,Textos,4,pap-tex-4.png

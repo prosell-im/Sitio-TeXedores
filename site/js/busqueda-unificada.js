@@ -42,7 +42,7 @@
     ].map(texto).map(s => s.trim())).filter(a => /^\d{4}$/.test(a));
     const fecha = anios.length ? [...anios].sort().at(-1) : "";
     return {
-      tipo: "oficial", id: texto(x.id), titulo: texto(x.titulo),
+      tipo: "oficial", id: texto(x.id_libro), titulo: texto(x.titulo),
       autores: Array.isArray(x.autores) ? x.autores.map(texto) : [],
       coleccion: texto(x.coleccion), serie: texto(x.serie),
       resumen: texto(x.resumen), portada: texto(x.portada),
@@ -55,7 +55,7 @@
 
   function normalizarPreprint(x, oficiales) {
     const fecha = texto(x.fecha);
-    const id = texto(x.id_preprint);
+    const id = texto(x.id_libro);
     const oficial = oficiales.get(id);
     // La colección y la serie pertenecen a la obra publicada, no al preprint
     // por sí solo. Si no hay publicación oficial, se dejan vacías.
@@ -135,9 +135,11 @@
   function tarjeta(item) {
     const isOficial = item.tipo === "oficial";
     const ficha = `${BASE}${isOficial ? "publicaciones" : "preprints"}/${encodeURIComponent(item.id)}/`;
-    const portada = item.portada ? `
-      <img src="${BASE}portadas_preprints/${ruta(item.portada)}"
-        alt="Portada de ${escapar(item.titulo)}" loading="lazy">` : "";
+    // const portada = item.portada ? `<img src="${BASE}portadas_preprints/${ruta(item.portada)}"
+    //     alt="Portada de ${escapar(item.titulo)}" loading="lazy">` : "";
+    const portada = isOficial ? (item.portada ? `<img src="${BASE}portadas_oficiales/${escapar(item.portada)}"
+        alt="Portada de ${escapar(item.titulo)}" loading="lazy">` : "") : (item.portada ? `<img src="${BASE}portadas_preprints/${escapar(item.portada)}"
+        alt="Portada de ${escapar(item.titulo)}" loading="lazy">` : "");
     const placeholder = `<div class="preprint-cover preprint-cover-placeholder"><span>${escapar(item.id)}</span><small>${isOficial ? "Publicación" : "Preprint"}</small></div>`;
     const cubierta = portada ? `<div class="preprint-cover">${portada}</div>` : placeholder;
     const datoFecha = isOficial

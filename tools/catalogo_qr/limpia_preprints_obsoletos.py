@@ -16,7 +16,7 @@ def main():
     parser.add_argument('--eliminar', action='store_true', help='Eliminar candidatas comprobadas')
     args = parser.parse_args()
 
-    vigentes = {str(x['id_preprint']) for x in json.loads(
+    vigentes = {str(x['id_libro']) for x in json.loads(
         (DOCS / 'data/preprints.json').read_text(encoding='utf-8'))}
     carpeta = DOCS / 'preprints'
     candidatas = []

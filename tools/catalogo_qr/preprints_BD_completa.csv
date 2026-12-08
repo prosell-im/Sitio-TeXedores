@@ -1,4 +1,4 @@
-id_preprint,titulo,coleccion,serie,num_serie,portada
+id_libro,titulo,coleccion,serie,num_serie,portada
 pap-not-1,"Teoría de singularidades en topología, geometría y foliaciones I",Papirhos,Notas,1,pap-not-1.jpg
 cuad-x-1,Combinatoria,Cuadernos de olimpiadas de matemáticas,,1,cuad-x-1.png
 pap-tex-6,Curso introductorio de álgebra I,Papirhos,Textos,6,pap-tex-6.png

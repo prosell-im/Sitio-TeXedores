@@ -3,7 +3,7 @@
 Entrada: docs/data/catalogo.json (creado con crea_catalogo_oficial.py).
 Salidas: docs/catalogo.md y docs/publicaciones/<id>.md.
 
-No modifica docs/preprints/, docs/data/preprints.json ni los PDF.
+No modifica docs/oficiales/, docs/data/catalogo.json ni los PDF.
 Ejecutar desde la raíz del repositorio:
     python tools/catalogo_qr/crea_paginas_oficiales.py
 """
@@ -26,8 +26,8 @@ JSON_PATH = DOCS_DIR / "data" / "catalogo.json"
 OUTPUT_DIR = DOCS_DIR / "publicaciones"
 CATALOG_PATH = DOCS_DIR / "catalogo.md"
 METADATA_PATH = BASE_DIR / "metadatos_ediciones_oficiales.csv"
+OFICIALES_JSON_PATH = DOCS_DIR / "data" / "catalogo.json"
 PREPRINTS_JSON_PATH = DOCS_DIR / "data" / "preprints.json"
-
 
 def texto(valor):
     """Escapa texto para usarlo sin riesgos dentro del HTML."""
@@ -48,11 +48,11 @@ def ruta_recurso(valor):
 def portada_html(libro, prefijo, clase):
     imagen = str(libro.get("portada", "") or "").strip()
     titulo = texto(libro["titulo"])
-    identificador = texto(libro["id"])
-    if imagen and (DOCS_DIR / "portadas_preprints" / imagen).is_file():
+    identificador = texto(libro["id_libro"])
+    if imagen and (DOCS_DIR / "portadas_oficiales" / imagen).is_file():
         return (
             f'<div class="{clase}">'
-            f'<img src="{prefijo}portadas_preprints/{ruta_recurso(imagen)}" '
+            f'<img src="{prefijo}portadas_oficiales/{ruta_recurso(imagen)}" '
             f'alt="Portada de {titulo}" loading="lazy">'
             "</div>"
         )
@@ -71,7 +71,7 @@ def validar_y_leer():
         raise ValueError("catalogo.json debe contener una lista de publicaciones")
     vistos = set()
     for libro in libros:
-        identificador = str(libro.get("id", ""))
+        identificador = str(libro.get("id_libro", ""))
         if not re.fullmatch(r"[A-Za-z0-9_-]+", identificador):
             raise ValueError(f"Identificador inválido: {identificador!r}")
         if identificador in vistos:
@@ -80,7 +80,7 @@ def validar_y_leer():
         if not str(libro.get("titulo", "")).strip():
             raise ValueError(f"Falta el título de {identificador}")
         pdf = str(libro.get("pdf", "")).replace("\\", "/")
-        if not pdf.startswith("archivos_preprints/") or not pdf.endswith(".pdf"):
+        if not pdf.startswith("archivos_oficiales/") or not pdf.endswith(".pdf"):
             raise ValueError(f"Ruta PDF inesperada para {identificador}: {pdf}")
         archivo_pdf = (DOCS_DIR / pdf).resolve()
         if not archivo_pdf.is_relative_to(DOCS_DIR.resolve()) or not archivo_pdf.is_file():
@@ -88,32 +88,32 @@ def validar_y_leer():
     return libros
 
 
-def cargar_preprints_relacionados():
+def cargar_oficiales_relacionados():
     """IDs que tienen una ficha de preprint con PDF disponible.
 
     Solo consultamos el JSON; no mezclamos ni sobrescribimos los PDF oficiales.
     """
-    if not PREPRINTS_JSON_PATH.is_file():
-        print("Aviso: no se encontró preprints.json; las fichas oficiales no mostrarán vínculos.")
+    if not OFICIALES_JSON_PATH.is_file():
+        print("Aviso: no se encontró catalogo.json; las fichas de oficiales no mostrarán vínculos.")
         return set()
-    registros = json.loads(PREPRINTS_JSON_PATH.read_text(encoding="utf-8"))
+    registros = json.loads(OFICIALES_JSON_PATH.read_text(encoding="utf-8"))
     if not isinstance(registros, list):
-        raise ValueError("preprints.json debe contener una lista")
+        raise ValueError("catalogo.json debe contener una lista")
     return {
-        str(preprint["id_preprint"])
+        str(preprint["id_libro"])
         for preprint in registros
-        if preprint.get("id_preprint") and preprint.get("pdf")
+        if preprint.get("id_libro") and preprint.get("pdf")
     }
 
 
-def badges_disponibilidad(libro, preprints_relacionados):
+def badges_disponibilidad(libro, oficiales_relacionados):
     """Solo muestra las disponibilidades afirmativas, sin inventar existencias."""
     badges = []
     if libro.get("pdf"):
         badges.append('<span class="tex-disponibilidad__badge">PDF disponible</span>')
     if libro.get("impreso_disponible") is True:
         badges.append('<span class="tex-disponibilidad__badge">Impreso disponible</span>')
-    if libro["id"] in preprints_relacionados:
+    if libro["id_libro"] in oficiales_relacionados:
         badges.append('<span class="tex-disponibilidad__badge tex-disponibilidad__badge--preprint">Preprint disponible</span>')
     if not badges:
         return ""
@@ -162,7 +162,7 @@ def citar(libro, edicion):
 
 
 def generar_bibtex(libro, edicion):
-    clave = re.sub(r"[^A-Za-z0-9:_-]", "-", edicion.get("id_edicion") or libro["id"])
+    clave = re.sub(r"[^A-Za-z0-9:_-]", "-", edicion.get("id_edicion") or libro["id_libro"])
     autores = " and ".join(str(a).strip() for a in libro.get("autores", []) if str(a).strip())
     campos = {
         "title": libro.get("titulo", ""),
@@ -184,7 +184,7 @@ def generar_bibtex(libro, edicion):
 
 def seccion_ediciones(libro, ediciones):
     """Muestra metadatos y citas por edición, sin relacionar esas ediciones con versiones PDF."""
-    ident = texto(libro["id"])
+    ident = texto(libro["id_libro"])
     autor = ", ".join(str(a).strip() for a in libro.get("autores", []) if str(a).strip())
 
     if not ediciones:
@@ -295,8 +295,8 @@ JS_FICHA = r'''
 '''
 
 
-def ficha(libro, ediciones, preprints_relacionados):
-    identificador = texto(libro["id"])
+def ficha(libro, ediciones, oficiales_relacionados):
+    identificador = texto(libro["id_libro"])
     titulo = texto(libro["titulo"])
     autores = " · ".join(texto(a) for a in libro.get("autores", []) if a)
     resumen = resumen_html(libro.get("resumen") or "Resumen no disponible.")
@@ -307,11 +307,11 @@ def ficha(libro, ediciones, preprints_relacionados):
     serie = texto(libro.get("serie") or "")
     numero = texto(libro.get("num_serie") or "")
     ediciones_html = seccion_ediciones(libro, ediciones)
-    disponibilidad = badges_disponibilidad(libro, preprints_relacionados)
+    disponibilidad = badges_disponibilidad(libro, oficiales_relacionados)
     # Una ficha de preprint solo existe mientras haya cambios pendientes.
-    # Su presencia en preprints.json es la condición para mostrar el enlace.
+    # Su presencia en catalogo.json es la condición para mostrar el enlace.
     seccion_preprint = ""
-    if libro["id"] in preprints_relacionados:
+    if libro["id_libro"] in oficiales_relacionados:
         seccion_preprint = f'''
 <section class="relacion-fichas" aria-label="Contenido relacionado">
   <div class="relacion-fichas__marco">
@@ -373,8 +373,8 @@ title: {json.dumps(libro['titulo'], ensure_ascii=False)}
 {JS_FICHA}
 '''
 
-def tarjeta(libro, preprints_relacionados):
-    identificador = texto(libro["id"])
+def tarjeta(libro, oficiales_relacionados):
+    identificador = texto(libro["id_libro"])
     titulo = texto(libro["titulo"])
     autores = " · ".join(texto(a) for a in libro.get("autores", []) if a)
     resumen = resumen_html(libro.get("resumen") or "Resumen no disponible.")
@@ -382,7 +382,7 @@ def tarjeta(libro, preprints_relacionados):
     portada = portada_html(libro, "../", "preprint-cover")
     coleccion = texto(libro.get("coleccion") or "Publicación")
     serie = texto(libro.get("serie") or "")
-    disponibilidad = badges_disponibilidad(libro, preprints_relacionados)
+    disponibilidad = badges_disponibilidad(libro, oficiales_relacionados)
     return f'''
 <article class="preprint-card oficial-card" data-coleccion="{coleccion}">
   <div class="preprint-card-layout">
@@ -415,12 +415,12 @@ def tarjeta(libro, preprints_relacionados):
 JS_CATALOGO = r'''
 <script>
 (() => {
-  const pagina = document.querySelector(".oficiales-page");
+  const pagina = document.querySelector(".preprints-page");
   if (!pagina) return;
-  const input = pagina.querySelector("#oficiales-search-input");
+  const input = pagina.querySelector("#preprints-search-input");
   const tarjetas = Array.from(pagina.querySelectorAll(".oficial-card"));
-  const contador = pagina.querySelector("#oficiales-results-count");
-  const vacio = pagina.querySelector("#oficiales-no-results");
+  const contador = pagina.querySelector("#preprints-results-count");
+  const vacio = pagina.querySelector("#preprints-no-results");
 
   function normalizar(valor) {
     return String(valor).toLowerCase().normalize("NFD")
@@ -428,7 +428,7 @@ JS_CATALOGO = r'''
   }
   // Una misma página de catálogo sirve para todas las colecciones.
   // Ejemplo: catalogo/?coleccion=papirhos
-  // Solo se consideran fichas OFICIALES: los preprints sin edición
+  // Solo se consideran fichas OFICIALES: los oficiales sin edición
   // oficial nunca se asignan aquí a una colección.
   const colecciones = {
     aportaciones: {
@@ -510,9 +510,9 @@ JS_CATALOGO = r'''
 '''
 
 
-def pagina_catalogo(libros, preprints_relacionados):
-    tarjetas = "\n".join(tarjeta(l, preprints_relacionados) for l in libros)
-    return f'''<div class="preprints-page oficiales-page">
+def pagina_catalogo(libros, oficiales_relacionados):
+    tarjetas = "\n".join(tarjeta(l, oficiales_relacionados) for l in libros)
+    return f'''<div class="preprints-page preprints-page">
   <section class="preprints-hero">
     <p class="preprints-eyebrow">Repositorio académico</p>
     <h1>Publicaciones oficiales</h1>
@@ -525,9 +525,9 @@ def pagina_catalogo(libros, preprints_relacionados):
       <h2>Explora nuestras publicaciones</h2>
     </div></div>
     <div class="preprints-search">
-      <label for="oficiales-search-input" class="preprints-search-label">Buscar publicaciones</label>
+      <label for="preprints-search-input" class="preprints-search-label">Buscar publicaciones</label>
       <div class="preprints-search-box">
-        <input type="search" id="oficiales-search-input" placeholder="Buscar por título, autor, serie o identificador..." autocomplete="off">
+        <input type="search" id="preprints-search-input" placeholder="Buscar por título, autor, serie o identificador..." autocomplete="off">
       </div>
       <p id="oficiales-results-count" class="preprints-results-count" role="status" aria-live="polite"></p>
     </div>
@@ -545,17 +545,17 @@ def pagina_catalogo(libros, preprints_relacionados):
 def main():
     libros = validar_y_leer()
     ediciones = cargar_ediciones()
-    preprints_relacionados = cargar_preprints_relacionados()
+    oficiales_relacionados = cargar_oficiales_relacionados()
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     for libro in libros:
-        salida = OUTPUT_DIR / f"{libro['id']}.md"
-        salida.write_text(ficha(libro, ediciones.get(libro["id"], []), preprints_relacionados), encoding="utf-8")
-    CATALOG_PATH.write_text(pagina_catalogo(libros, preprints_relacionados), encoding="utf-8")
+        salida = OUTPUT_DIR / f"{libro['id_libro']}.md"
+        salida.write_text(ficha(libro, ediciones.get(libro["id_libro"], []), oficiales_relacionados), encoding="utf-8")
+    CATALOG_PATH.write_text(pagina_catalogo(libros, oficiales_relacionados), encoding="utf-8")
     print(f"Catálogo oficial: {len(libros)} publicaciones")
     print(f"Página principal: {CATALOG_PATH}")
     print(f"Fichas: {OUTPUT_DIR}")
     print(f"Datos editoriales: {METADATA_PATH}")
-    print("No se modificaron preprints.json ni los archivos PDF.")
+    print("No se modificaron catalogo.json ni los archivos PDF.")
 
 
 if __name__ == "__main__":

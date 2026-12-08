@@ -1,6 +1,6 @@
 """Genera docs/data/catalogo.json con las fuentes actuales de TeXedores.
 
-Usa una lista independiente de PDF oficiales; no modifica preprints.json ni los PDF.
+Usa una lista independiente de PDF oficiales; no modifica catalogo.json ni los PDF.
 Ejecutar desde la raíz del repositorio:
     python tools/catalogo_qr/crea_catalogo_oficial.py
 """
@@ -24,28 +24,28 @@ def leer_csv(nombre):
 
 
 # La base completa y los recursos recientes son el punto de partida.
-libros = leer_csv('preprints_BD_completa.csv')
+libros = leer_csv('oficiales_BD_completa.csv')
 autores = leer_csv('autores.csv')
-relaciones = leer_csv('preprints_autores.csv')
+relaciones = leer_csv('oficiales_autores.csv')
 resumenes = leer_csv('resumenes.csv')
 pdfs_oficiales = leer_csv('pdfs_oficiales.csv')
 impresos = leer_csv('disponibilidad_impresa.csv')
-preprints_registrados = leer_csv('preprints.csv')
+oficiales_registrados = leer_csv('oficiales.csv')
 pdfs_preprint = leer_csv('pdfs_preprints.csv')
 
-if not {'id_publicacion', 'impreso_disponible'}.issubset(impresos.columns):
-    raise ValueError('disponibilidad_impresa.csv necesita id_publicacion e impreso_disponible')
-if impresos['id_publicacion'].duplicated().any():
+if not {'id_libro', 'impreso_disponible'}.issubset(impresos.columns):
+    raise ValueError('disponibilidad_impresa.csv necesita id_libro e impreso_disponible')
+if impresos['id_libro'].duplicated().any():
     raise ValueError('ID duplicado en disponibilidad_impresa.csv')
 impreso_por_libro = {}
 for _, fila in impresos.iterrows():
     valor = fila['impreso_disponible'].lower()
     if valor not in ('', 'si', 'sí', 'no'):
-        raise ValueError(f"Disponibilidad impresa inválida para {fila['id_publicacion']}: {valor}")
-    impreso_por_libro[fila['id_publicacion']] = valor in ('si', 'sí')
+        raise ValueError(f"Disponibilidad impresa inválida para {fila['id_libro']}: {valor}")
+    impreso_por_libro[fila['id_libro']] = valor in ('si', 'sí')
 
-ids_con_pdf_preprint = set(pdfs_preprint.loc[pdfs_preprint['pdf'] != '', 'id_preprint'])
-ids_preprint = set(preprints_registrados['id_preprint']) & ids_con_pdf_preprint
+ids_con_pdf_preprint = set(pdfs_preprint.loc[pdfs_preprint['pdf'] != '', 'id_libro'])
+ids_preprint = set(oficiales_registrados['id_libro']) & ids_con_pdf_preprint
 
 
 # Los años de las ediciones se usan en el filtro de búsqueda avanzada.
@@ -73,8 +73,8 @@ for identificador, filas in metadatos.groupby('id_libro'):
         for campo in campos_indice
     }
 
-if libros['id_preprint'].duplicated().any():
-    raise ValueError('Hay identificadores duplicados en preprints_BD_completa.csv')
+if libros['id_libro'].duplicated().any():
+    raise ValueError('Hay identificadores duplicados en oficiales_BD_completa.csv')
 
 autores['nombre_completo'] = (
     autores['nombres'] + ' ' + autores['apellidos']
@@ -91,26 +91,26 @@ if relaciones['nombre_completo'].isna().any():
     raise ValueError('Hay autores referenciados que no existen en autores.csv')
 
 autores_por_libro = (
-    relaciones.groupby('id_preprint', sort=False)['nombre_completo']
+    relaciones.groupby('id_libro', sort=False)['nombre_completo']
     .apply(list)
     .to_dict()
 )
-resumen_por_libro = resumenes.set_index('id_preprint')['resumen'].to_dict()
+resumen_por_libro = resumenes.set_index('id_libro')['resumen'].to_dict()
 
 # La ruta del PDF oficial se decide explícitamente y NO depende de versiones.csv.
 # Aunque mañana aparezca otro preprint con una versión nueva, esta tabla
 # conserva el PDF oficial hasta que alguien lo cambie expresamente.
-columnas_pdf = {'id_publicacion', 'pdf'}
+columnas_pdf = {'id_libro', 'pdf'}
 if not columnas_pdf.issubset(pdfs_oficiales.columns):
-    raise ValueError('pdfs_oficiales.csv necesita las columnas id_publicacion y pdf')
+    raise ValueError('pdfs_oficiales.csv necesita las columnas id_libro y pdf')
 
-if pdfs_oficiales['id_publicacion'].duplicated().any():
+if pdfs_oficiales['id_libro'].duplicated().any():
     raise ValueError('Hay identificadores duplicados en pdfs_oficiales.csv')
 
-pdf_por_libro = pdfs_oficiales.set_index('id_publicacion')['pdf'].to_dict()
+pdf_por_libro = pdfs_oficiales.set_index('id_libro')['pdf'].to_dict()
 
 # Evitamos datos que podrían quedar desactualizados silenciosamente.
-ids_libros = set(libros['id_preprint'])
+ids_libros = set(libros['id_libro'])
 ids_pdfs = set(pdf_por_libro)
 faltantes = ids_libros - ids_pdfs
 if faltantes:
@@ -118,8 +118,8 @@ if faltantes:
 
 catalogo = []
 for libro in libros.to_dict(orient='records'):
-    identificador = libro['id_preprint']
-    # Ruta relativa a docs/, por ejemplo: archivos_preprints/pap-tex-1-v1.pdf
+    identificador = libro['id_libro']
+    # Ruta relativa a docs/, por ejemplo: archivos_oficiales/pap-tex-1-v1.pdf
     ruta_relativa = pdf_por_libro[identificador].replace('\\', '/').strip()
     if not ruta_relativa.lower().endswith('.pdf'):
         raise ValueError(f'El archivo oficial debe ser un PDF ({identificador}): {ruta_relativa!r}')
@@ -134,7 +134,7 @@ for libro in libros.to_dict(orient='records'):
         raise FileNotFoundError(f'No existe el PDF oficial de {identificador}: {ruta_pdf}')
 
     catalogo.append({
-        'id': identificador,
+        'id_libro': identificador,
         'titulo': libro['titulo'],
         'coleccion': libro['coleccion'],
         'serie': libro['serie'],

@@ -4,7 +4,7 @@ title: "Grupos I"
 
 <div class="oficial-detalle">
 <section class="libro-hero">
-  <div class="libro-hero-portada"><img src="../../portadas_preprints/pap-tex-1.png" alt="Portada de Grupos I" loading="lazy"></div>
+  <div class="libro-hero-portada"><img src="../../portadas_oficiales/pap-tex-1.png" alt="Portada de Grupos I" loading="lazy"></div>
   <div class="libro-hero-contenido">
     <p class="libro-eyebrow">Ficha bibliográfica · Publicación oficial</p>
     <h1 class="libro-titulo">Grupos I</h1>
@@ -64,14 +64,14 @@ title: "Grupos I"
   <div class="pdf-mostrador">
 
   <div class="pdf-mostrador__acciones">
-    <a href="../../archivos_preprints/pap-tex-1-v1.pdf" class="md-button md-button--primary" target="_blank" rel="noopener noreferrer">Abrir PDF</a>
-    <a href="../../archivos_preprints/pap-tex-1-v1.pdf" class="md-button preprint-secondary-button" download>Descargar PDF</a>
+    <a href="../../archivos_oficiales/pap-tex-1.pdf" class="md-button md-button--primary" target="_blank" rel="noopener noreferrer">Abrir PDF</a>
+    <a href="../../archivos_oficiales/pap-tex-1.pdf" class="md-button preprint-secondary-button" download>Descargar PDF</a>
   </div>
   <details class="pdf-mostrador__desplegable">
     <summary>Ver en línea (vista previa)</summary>
     <div class="pdf-mostrador__contenido">
-      <object data="../../archivos_preprints/pap-tex-1-v1.pdf" type="application/pdf" class="pdf-mostrador__visor" aria-label="Vista previa del PDF">
-        <p>Tu navegador no permite mostrar PDF dentro de la página. <a href="../../archivos_preprints/pap-tex-1-v1.pdf" target="_blank" rel="noopener noreferrer">Abrir PDF en otra pestaña</a>.</p>
+      <object data="../../archivos_oficiales/pap-tex-1.pdf" type="application/pdf" class="pdf-mostrador__visor" aria-label="Vista previa del PDF">
+        <p>Tu navegador no permite mostrar PDF dentro de la página. <a href="../../archivos_oficiales/pap-tex-1.pdf" target="_blank" rel="noopener noreferrer">Abrir PDF en otra pestaña</a>.</p>
       </object>
     </div>
   </details>

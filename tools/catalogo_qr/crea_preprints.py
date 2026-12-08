@@ -31,8 +31,8 @@ def main():
     datos = tabla("preprints.csv")
     autores = registros_unicos(tabla("autores.csv"), "id_autor", "autores.csv")
     relaciones = tabla("preprints_autores.csv")
-    resumenes = {r["id_preprint"]: r["resumen"] for r in tabla("resumenes.csv")}
-    pdfs = registros_unicos(tabla("pdfs_preprints.csv"), "id_preprint", "pdfs_preprints.csv")
+    resumenes = {r["id_libro"]: r["resumen"] for r in tabla("resumenes.csv")}
+    pdfs = registros_unicos(tabla("pdfs_preprints.csv"), "id_libro", "pdfs_preprints.csv")
     oficiales_path = DOCS / "data" / "catalogo.json"
     if not oficiales_path.is_file():
         raise FileNotFoundError("Primero ejecuta crea_catalogo_oficial.py")
@@ -44,12 +44,12 @@ def main():
             raise ValueError("Autor inexistente: " + r["id_autor"])
         a = autores[r["id_autor"]]
         nombre = (a["nombres"] + " " + a["apellidos"]).strip()
-        autores_por_id.setdefault(r["id_preprint"], []).append(nombre)
+        autores_por_id.setdefault(r["id_libro"], []).append(nombre)
 
     resultado = []
     ids = set()
     for fila in datos:
-        ident = fila["id_preprint"]
+        ident = fila["id_libro"]
         if ident in ids:
             raise ValueError("Preprint duplicado: " + ident)
         ids.add(ident)
@@ -63,7 +63,7 @@ def main():
                 raise FileNotFoundError(f"PDF inexistente para {ident}: {pdf}")
         oficial = oficiales.get(ident)
         resultado.append({
-            "id_preprint": ident,
+            "id_libro": ident,
             "titulo": fila["titulo"],
             "coleccion": (oficial.get("coleccion", "") if oficial else ""),
             "serie": (oficial.get("serie", "") if oficial else ""),

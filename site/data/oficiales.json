@@ -1,0 +1,20 @@
+[
+  {
+    "id_libro": "pap-tex-1",
+    "titulo": "Grupos I",
+    "coleccion": "Papirhos",
+    "serie": "Textos",
+    "num_serie": "1",
+    "portada": "pap-tex-1.png",
+    "resumen": "Grupos I es el primero de dos libros dedicados a uno de los hitos que revolucionaron el pensamiento matemático de su época, y que hasta nuestros días juega un papel esencial en el estudio sistemático de las ciencias: la Teoría de Grupos.<br>En este tomo, los autores se dirigen al público en general al explicar de manera accesible algunos de los resultados clásicos de dicha teoría. Con años de experiencia docente, introducen también a los lectores en la abstracción y el arte de las demostraciones rigurosas. Además, el texto contiene una gran cantidad de notas históricas, ejemplos trabajados y ejercicios: inicia al revisar el conjunto de los números enteros que forman un grupo con la suma usual y, de manera paulatina, desarrolla una travesía por este apasionante tema.<br>El presente volumen abarca la aritmética en el conjunto de los números enteros, por ejemplo, la divisibilidad, el algoritmo de la división y el de Euclides, las congruencias y la función φ de Euler. Asimismo, se analizan los grupos de permutaciones, los cíclicos, los normales y el grupo cociente. Finalmente, se introduce el concepto de homomorfismo de grupos y se demuestran los —tan usados en matemáticas— teoremas de isomorfismo.",
+    "autores": [
+      "Diana Avella",
+      "Octavio Mendoza",
+      "Edith Corina Sáenz",
+      "María José Souto"
+    ],
+    "pdf": "archivos_oficiales/pap-tex-1.pdf",
+    "fecha": "",
+    "oficial_disponible": true
+  }
+]
