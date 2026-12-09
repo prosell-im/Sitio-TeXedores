@@ -36,7 +36,7 @@ def main():
     oficiales_path = DOCS / "data" / "catalogo.json"
     if not oficiales_path.is_file():
         raise FileNotFoundError("Primero ejecuta crea_catalogo_oficial.py")
-    oficiales = {str(libro["id"]): libro
+    oficiales = {str(libro["id_libro"]): libro
                  for libro in json.loads(oficiales_path.read_text(encoding="utf-8"))}
     autores_por_id = {}
     for r in relaciones:

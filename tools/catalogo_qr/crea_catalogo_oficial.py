@@ -32,6 +32,7 @@ pdfs_oficiales = leer_csv('pdfs_oficiales.csv')
 impresos = leer_csv('disponibilidad_impresa.csv')
 oficiales_registrados = leer_csv('oficiales.csv')
 pdfs_preprint = leer_csv('pdfs_preprints.csv')
+htmls = leer_csv('oficiales_html.csv')
 
 if not {'id_libro', 'impreso_disponible'}.issubset(impresos.columns):
     raise ValueError('disponibilidad_impresa.csv necesita id_libro e impreso_disponible')

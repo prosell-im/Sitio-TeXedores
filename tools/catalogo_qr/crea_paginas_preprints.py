@@ -280,7 +280,7 @@ def indice(preprints, oficiales):
 
 def main():
     preprints = json.loads(PREPRINTS_PATH.read_text(encoding='utf-8'))
-    oficiales = {str(x['id']):x for x in json.loads(OFFICIAL_PATH.read_text(encoding='utf-8'))}
+    oficiales = {str(x['id_libro']):x for x in json.loads(OFFICIAL_PATH.read_text(encoding='utf-8'))}
     OUT.mkdir(exist_ok=True, parents=True)
     sitio_url = sitio()
     for x in preprints:

@@ -405,6 +405,7 @@ def tarjeta(libro, oficiales_relacionados):
         <div class="preprint-actions">
           <a href="../publicaciones/{identificador}/" class="md-button md-button--primary">Ver ficha</a>
           <a href="{pdf}" target="_blank" rel="noopener" class="md-button preprint-secondary-button">Ver PDF</a>
+          <a href="../htmls/{identificador}/" class="md-button md-button--primary">Ver html</a>
         </div>
       </div>
     </div>

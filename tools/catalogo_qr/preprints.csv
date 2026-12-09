@@ -1,10 +1,5 @@
 id_libro,titulo,coleccion,serie,num_serie,portada
 pap-tex-1,Grupos I,Papirhos,Textos,1,pap-tex-1.png
-pap-tex-2,Análisis Matemático,Papirhos,Textos,2,pap-tex-2.png
-pap-tex-4,Grupos II,Papirhos,Textos,4,pap-tex-4.png
-pap-tex-6,Curso introductorio de álgebra I,Papirhos,Textos,6,pap-tex-6.png
-pap-tex-8,Introducción a la teoría de Galois,Papirhos,Textos,8,pap-tex-8.png
-pap-tex-10,Curso introductorio de álgebra II,Papirhos,Textos,10,pap-tex-10.png
 pap-tex-17,Curso de Topología,Papirhos,Textos,17,pap-tex-17.png
 pap-tex-18,Métodos variacionales en ecuaciones diferenciales parciales no lineales,Papirhos,Textos,18,pap-tex-18.png
 apor-tex-12,Introducción a la teoría de redes,Aportaciones Matemáticas,Textos,12,apor-tex-12.png
