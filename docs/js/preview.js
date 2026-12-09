@@ -4,24 +4,24 @@ document.addEventListener('DOMContentLoaded', function () {
   style.textContent = `
     #ref-preview {
       position: absolute;
+      right: 12px;
       display: none;
-      width: max-content;
-      max-width: min(600px, 92vw);
+      width: min(320px, calc(100vw));      
       max-height: 320px;
       overflow: auto;
-      padding: 12px 16px;
-      background: #fff;
+      padding: 12px 30px;
+      background: #eeeeee;
       color: #000;
       border: 1px solid #888;
       border-radius: 6px;
       box-shadow: 0 4px 16px rgba(0,0,0,.25);
       z-index: 1000;
-      font-size: 0.95em;
+      font-size: 0.92em;
+      scroll-margin-right: 20px;
     }
     #ref-preview .ref-go {
       display: block;
-      margin-top: 8px;
-      font-size: 0.85em;
+      font-size: 0.92em;
     }
 
     #ref-preview > ul,
