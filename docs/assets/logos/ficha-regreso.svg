@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 243.3 242.5">
+  <!-- Generator: Adobe Illustrator 30.8.3, SVG Export Plug-In . SVG Version: 2.1.4 Build 7)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: #231f20;
+      }
+
+      .st1 {
+        stroke-linejoin: round;
+        stroke-width: 24px;
+      }
+
+      .st1, .st2 {
+        fill: none;
+        stroke: #231f20;
+      }
+
+      .st2 {
+        stroke-miterlimit: 10;
+        stroke-width: 12px;
+      }
+    </style>
+  </defs>
+  <g>
+    <line class="st1" x1="158.3" y1="121.3" x2="44.2" y2="121.3"/>
+    <polygon class="st0" points="51 172.3 51 70.2 0 121.3 51 172.3"/>
+  </g>
+  <path class="st2" d="M70,85.2V15c0-4.9,4-9,9-9h149.4c4.9,0,9,4,9,9v212.6c0,4.9-4,9-9,9H79c-4.9,0-9-4-9-9v-73"/>
+</svg>
