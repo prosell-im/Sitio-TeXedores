@@ -196,18 +196,34 @@ body {
   }
 }
 
-  :target {
-    background-color: var(--selection-color);
-    box-shadow: 0 0 0 var(--focus-ring-offset) var(--selection-color);
-  }
+:target {
+  background-color: var(--selection-color);
+  box-shadow: 0 0 0 var(--focus-ring-offset) var(--selection-color);
+}
 
-  ::selection {
-    background-color: var(--selection-color);
-    color: inherit
-  }
+::selection {
+  background-color: var(--selection-color);
+  color: inherit
+}
 
-    ::selection,
-    :target {
-      /* color: var(--selection-color); */
-      background-color: var(--selection-color);
-    }
+::selection,
+:target {
+  /* color: var(--selection-color); */
+  background-color: var(--selection-color);
+}
+
+/* Make display equations and equation groups scrollable */
+.ltx_equation,
+.ltx_equationgroup {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 0.5em; /* Prevents scrollbar from overlapping subscripts */
+}
+
+/* Ensure inner equation tables don't force the outer page to stretch */
+.ltx_eqn_table {
+  width: auto;
+  min-width: 100%;
+}
